@@ -110,4 +110,19 @@ class ImageController extends Controller
         'medium' => $mediumPath
     ]);
   }
+
+  public function delete($id)
+  {
+    $image = ImageModel::findOrFail($id);
+
+    Storage::disk('public')->delete([
+        $image->original,
+        $image->thumbnail,
+        $image->medium
+    ]);
+
+    $image->delete();
+
+    return back()->with('success', 'Deleted successfully');
+   }
 }
